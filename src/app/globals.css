@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    border-color: #000000;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #f4f4f0;
+    color: #111111;
+    font-family: var(--font-space-mono), monospace;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-archivo-black), impact, sans-serif;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+}
+
+/* Custom Neo-Brutalist Utility Classes */
+.font-arcade-header {
+  font-family: var(--font-archivo-black), impact, sans-serif;
+}
+
+.font-arcade-mono {
+  font-family: var(--font-space-mono), monospace;
+}
+
+.neo-border {
+  border: 3px solid #000000;
+}
+
+.neo-border-t {
+  border-top: 3px solid #000000;
+}
+
+.neo-border-b {
+  border-bottom: 3px solid #000000;
+}
+
+.neo-border-l {
+  border-left: 3px solid #000000;
+}
+
+.neo-border-r {
+  border-right: 3px solid #000000;
+}
+
+.neo-shadow {
+  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+}
+
+.neo-shadow-lg {
+  box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+}
+
+.neo-shadow-sm {
+  box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 1);
+}
