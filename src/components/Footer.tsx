@@ -24,7 +24,7 @@ export default function Footer() {
               GRAPHIC DESIGNER & SYSTEMS ARCHITECT. PRODUCTION BRANDING, EDITORIAL TYPOGRAPHY, AND NEO-BRUTALIST INTERFACES.
             </p>
             <div className="inline-block bg-zinc-900 border-[2px] border-zinc-700 p-2 font-mono text-[11px] text-zinc-300 rounded-none text-left">
-              TERMINAL: HOST 127.0.0.1 // STATUS: OK
+              TERMINAL: HOST gamedev77.me // STATUS: OK
             </div>
           </div>
 
