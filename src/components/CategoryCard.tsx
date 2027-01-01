@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Category } from "@/data/portfolioData";
 
 interface CategoryCardProps {
@@ -6,7 +7,7 @@ interface CategoryCardProps {
   onSelect?: (id: string) => void;
 }
 
-export default function CategoryCard({
+function CategoryCard({
   category,
   isSelected,
   onSelect,
@@ -59,3 +60,5 @@ export default function CategoryCard({
     </button>
   );
 }
+
+export default memo(CategoryCard);

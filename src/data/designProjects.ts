@@ -33,7 +33,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "tokyo-poster-design",
     title: "Tokyo Poster Design",
-    image: "/designs/day 7 task 2.png",
+    image: "/designs/tokyo-poster-design.webp",
     fileName: "day 7 task 2.png",
     category: "POSTER DESIGN",
     categorySlug: "posters",
@@ -47,7 +47,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "music-poster",
     title: "Music Poster",
-    image: "/designs/musisic poster.jpg",
+    image: "/designs/music-poster.webp",
     fileName: "musisic poster.jpg",
     category: "POSTER DESIGN",
     categorySlug: "posters",
@@ -61,7 +61,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "weekend-assignment-01",
     title: "Weekend Assignment 01",
-    image: "/designs/weekend assignment 1.png",
+    image: "/designs/weekend-assignment-01.webp",
     fileName: "weekend assignment 1.png",
     category: "TRAVEL & TOURISM",
     categorySlug: "travel",
@@ -75,7 +75,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-6-task-2",
     title: "Day 6 Task 2",
-    image: "/designs/day 6 task 2.png",
+    image: "/designs/day-6-task-2.webp",
     fileName: "day 6 task 2.png",
     category: "POSTER DESIGN",
     categorySlug: "posters",
@@ -89,7 +89,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-4-imagitech-summit",
     title: "Day 4 - ImagiTech Summit",
-    image: "/designs/DAY 4.png",
+    image: "/designs/day-4-imagitech-summit.webp",
     fileName: "DAY 4.png",
     category: "EVENT GRAPHICS",
     categorySlug: "events",
@@ -103,7 +103,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-6-task-1",
     title: "Day 6 Task 1 - Gun Park Lookism Poster",
-    image: "/designs/DAY 6 task 1.png",
+    image: "/designs/day-6-task-1.webp",
     fileName: "DAY 6 task 1.png",
     category: "POSTER DESIGN",
     categorySlug: "posters",
@@ -117,7 +117,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-7-task-1",
     title: "Day 7 Task 1 - Red Fort Delhi Poster",
-    image: "/designs/day 7 task 1.png",
+    image: "/designs/day-7-task-1.webp",
     fileName: "day 7 task 1.png",
     category: "POSTER DESIGN",
     categorySlug: "posters",
@@ -131,7 +131,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-7-task-3",
     title: "Day 7 Task 3 - Paul Rand Quote Poster",
-    image: "/designs/day 7 task 3.png",
+    image: "/designs/day-7-task-3.webp",
     fileName: "day 7 task 3.png",
     category: "EDITORIAL & TYPOGRAPHY",
     categorySlug: "editorial",
@@ -145,7 +145,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-8-task-1",
     title: "Day 8 Task 1 - IPL Match Day Poster",
-    image: "/designs/day 8 task 1.png",
+    image: "/designs/day-8-task-1.webp",
     fileName: "day 8 task 1.png",
     category: "POSTER DESIGN",
     categorySlug: "posters",
@@ -159,7 +159,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-10-cultural-day",
     title: "Day 10 - Cultural Day Seminar",
-    image: "/designs/day 10.png",
+    image: "/designs/day-10-cultural-day.webp",
     fileName: "day 10.png",
     category: "EVENT GRAPHICS",
     categorySlug: "events",
@@ -173,7 +173,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-11-task-1",
     title: "Day 11 Task 1 - Mind Limit Poster",
-    image: "/designs/day 11 task 1.png",
+    image: "/designs/day-11-task-1.webp",
     fileName: "day 11 task 1.png",
     category: "POSTER DESIGN",
     categorySlug: "posters",
@@ -187,7 +187,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-12-task-1",
     title: "Day 12 Task 1 - Brand Scaler",
-    image: "/designs/day 12 task 1.png",
+    image: "/designs/day-12-task-1.webp",
     fileName: "day 12 task 1.png",
     category: "BRANDING & ADS",
     categorySlug: "branding",
@@ -201,7 +201,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-12-task-2",
     title: "Day 12 Task 2 - Sunday Concert Poster",
-    image: "/designs/day 12 task 2.png",
+    image: "/designs/day-12-task-2.webp",
     fileName: "day 12 task 2.png",
     category: "POSTER DESIGN",
     categorySlug: "posters",
@@ -215,7 +215,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "dat-13-task-2",
     title: "Day 13 Task 2 - Aristotle Design",
-    image: "/designs/dat 13 task 2.jpg",
+    image: "/designs/dat-13-task-2.webp",
     fileName: "dat 13 task 2.jpg",
     category: "EDITORIAL & TYPOGRAPHY",
     categorySlug: "editorial",
@@ -229,7 +229,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-14-assignment-1",
     title: "Day 14 Assignment 01 - Photography Poster",
-    image: "/designs/day 14 assignment  1.jpg",
+    image: "/designs/day-14-assignment-1.webp",
     fileName: "day 14 assignment  1.jpg",
     category: "POSTER DESIGN",
     categorySlug: "posters",
@@ -243,7 +243,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-14-assignment-2",
     title: "Day 14 Assignment 02 - Landscape Concept",
-    image: "/designs/day 14 assignment 2.jpg",
+    image: "/designs/day-14-assignment-2.webp",
     fileName: "day 14 assignment 2.jpg",
     category: "POSTER DESIGN",
     categorySlug: "posters",
@@ -257,7 +257,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-14-assignment-3",
     title: "Day 14 Assignment 03 - Jordan 1 Low Poster",
-    image: "/designs/day 14 assignment 3.jpg",
+    image: "/designs/day-14-assignment-3.webp",
     fileName: "day 14 assignment 3.jpg",
     category: "BRANDING & ADS",
     categorySlug: "branding",
@@ -271,7 +271,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-16-task-2",
     title: "Day 16 Task 2 - Shine Editorial Poster",
-    image: "/designs/DAY16 task 2.jpg",
+    image: "/designs/day-16-task-2.webp",
     fileName: "DAY16 task 2.jpg",
     category: "EDITORIAL & TYPOGRAPHY",
     categorySlug: "editorial",
@@ -285,7 +285,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-19-task-22",
     title: "Day 19 Task 2 - Hiring Flyer",
-    image: "/designs/day 19 task 22.jpg",
+    image: "/designs/day-19-task-22.webp",
     fileName: "day 19 task 22.jpg",
     category: "BRANDING & ADS",
     categorySlug: "branding",
@@ -299,7 +299,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-23-task-1",
     title: "Day 23 Task 1 - Japanese Editorial Poster",
-    image: "/designs/day 23 task 1.jpg",
+    image: "/designs/day-23-task-1.webp",
     fileName: "day 23 task 1.jpg",
     category: "EDITORIAL & TYPOGRAPHY",
     categorySlug: "editorial",
@@ -313,7 +313,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-26-improved",
     title: "Day 26 Improved - Elevate Schedule",
-    image: "/designs/day 26 improved.jpg",
+    image: "/designs/day-26-improved.webp",
     fileName: "day 26 improved.jpg",
     category: "EVENT GRAPHICS",
     categorySlug: "events",
@@ -327,7 +327,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-26-task-2",
     title: "Day 26 Task 2 - Event Agenda",
-    image: "/designs/day 26 task 2.jpg",
+    image: "/designs/day-26-task-2.webp",
     fileName: "day 26 task 2.jpg",
     category: "EVENT GRAPHICS",
     categorySlug: "events",
@@ -341,7 +341,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-26-event-banner",
     title: "Day 26 - Elevate Festival Event Banner",
-    image: "/designs/day 26.jpg",
+    image: "/designs/day-26-event-banner.webp",
     fileName: "day 26.jpg",
     category: "EVENT GRAPHICS",
     categorySlug: "events",
@@ -355,7 +355,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "day-26-draft",
     title: "Day 26 - Festival Schedule Draft",
-    image: "/designs/day 26 (1).jpg",
+    image: "/designs/day-26-draft.webp",
     fileName: "day 26 (1).jpg",
     category: "EVENT GRAPHICS",
     categorySlug: "events",
@@ -369,7 +369,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "assignment-2",
     title: "Assignment 02 - Admission Open",
-    image: "/designs/assignment 2.png",
+    image: "/designs/assignment-2.webp",
     fileName: "assignment 2.png",
     category: "BRANDING & ADS",
     categorySlug: "branding",
@@ -383,7 +383,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "portfolio-overview",
     title: "Portfolio Overview Sheet",
-    image: "/designs/Page 1.jpg",
+    image: "/designs/portfolio-overview.webp",
     fileName: "Page 1.jpg",
     category: "EDITORIAL & TYPOGRAPHY",
     categorySlug: "editorial",
@@ -397,7 +397,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "surprise-test-2",
     title: "Surprise Test 2 - Real Estate Flyer",
-    image: "/designs/surprise test 2.jpg",
+    image: "/designs/surprise-test-2.webp",
     fileName: "surprise test 2.jpg",
     category: "BRANDING & ADS",
     categorySlug: "branding",
@@ -411,7 +411,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "weekend-3-assignment-2",
     title: "Weekend 3 Assignment 02 - Hiring Poster",
-    image: "/designs/weekend 3 assignment 2.jpg",
+    image: "/designs/weekend-3-assignment-2.webp",
     fileName: "weekend 3 assignment 2.jpg",
     category: "BRANDING & ADS",
     categorySlug: "branding",
@@ -425,7 +425,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "weekend-assignment-2",
     title: "Weekend Assignment 02 - Travel The World",
-    image: "/designs/weekend assignment 2.png",
+    image: "/designs/weekend-assignment-2.webp",
     fileName: "weekend assignment 2.png",
     category: "TRAVEL & TOURISM",
     categorySlug: "travel",
@@ -439,7 +439,7 @@ export const DESIGN_PROJECTS: DesignProject[] = [
   {
     id: "weekend-assignment-3",
     title: "Weekend Assignment 03 - Turkey Tour Package",
-    image: "/designs/weekend assignment 3.jpg",
+    image: "/designs/weekend-assignment-3.webp",
     fileName: "weekend assignment 3.jpg",
     category: "TRAVEL & TOURISM",
     categorySlug: "travel",

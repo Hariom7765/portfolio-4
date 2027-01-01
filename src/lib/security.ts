@@ -1,15 +1,15 @@
-import crypto from "crypto";
-
 /**
  * Enterprise Security & Defense Module
- * 
+ *
  * Implements:
- * 1. Constant-time comparison (prevents timing attacks).
+ * 1. Constant-time comparison (Web-standard, zero Node.js built-ins required).
  * 2. Secure Cookie attributes (HttpOnly, Secure, SameSite=strict).
  * 3. Outgoing response sanitization (strips hashes, secrets, internal columns).
  * 4. Error masking (suppresses internal database details and stack traces).
  * 5. IDOR & RBAC access validation guards.
  */
+
+const textEncoder = new TextEncoder();
 
 // Production-ready cookie configuration
 export const SECURE_COOKIE_OPTIONS = {
@@ -22,18 +22,18 @@ export const SECURE_COOKIE_OPTIONS = {
 
 /**
  * Constant-time string comparison to defend against timing attacks on tokens / secrets.
+ * Uses pure Uint8Array XOR accumulation for full Cloudflare Workers compatibility.
  */
 export function timingSafeEqual(a: string, b: string): boolean {
   if (typeof a !== "string" || typeof b !== "string") return false;
-  const bufA = Buffer.from(a);
-  const bufB = Buffer.from(b);
-  if (bufA.length !== bufB.length) {
-    // Pad to same length to prevent timing leakage on length mismatch
-    const dummy = Buffer.alloc(bufA.length);
-    crypto.timingSafeEqual(bufA, dummy);
-    return false;
+  const bufA = textEncoder.encode(a);
+  const bufB = textEncoder.encode(b);
+  const maxLen = Math.max(bufA.length, bufB.length);
+  let diff = bufA.length ^ bufB.length;
+  for (let i = 0; i < maxLen; i++) {
+    diff |= (bufA[i] ?? 0) ^ (bufB[i] ?? 0);
   }
-  return crypto.timingSafeEqual(bufA, bufB);
+  return diff === 0;
 }
 
 /**

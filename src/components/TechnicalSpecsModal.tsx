@@ -63,7 +63,8 @@ export default function TechnicalSpecsModal({
                 fill
                 sizes="(max-width: 768px) 100vw, 500px"
                 className="object-contain border-b-[3px] border-black rounded-none"
-                priority
+                loading="eager"
+                decoding="async"
               />
             </div>
 

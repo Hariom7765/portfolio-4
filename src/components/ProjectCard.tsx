@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import Image from "next/image";
 import { DesignProject } from "@/data/designProjects";
 
@@ -9,7 +10,7 @@ interface ProjectCardProps {
   priority?: boolean;
 }
 
-export default function ProjectCard({
+function ProjectCard({
   project,
   onOpenInspect,
   priority = false,
@@ -24,7 +25,9 @@ export default function ProjectCard({
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover object-top border-b-[3px] border-black rounded-none"
-          priority={priority}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "low"}
+          decoding="async"
         />
         {/* Top-Right Format Indicator */}
         <div className="absolute top-2.5 right-2.5 z-10">
@@ -94,3 +97,5 @@ export default function ProjectCard({
     </article>
   );
 }
+
+export default memo(ProjectCard);

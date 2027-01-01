@@ -1,14 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import dynamic from "next/dynamic";
+import { useCallback, useMemo, useState } from "react";
 import { DESIGN_PROJECTS, DESIGN_CATEGORIES, DesignProject } from "@/data/designProjects";
 import ProjectCard from "./ProjectCard";
-import TechnicalSpecsModal from "./TechnicalSpecsModal";
+
+const TechnicalSpecsModal = dynamic(() => import("./TechnicalSpecsModal"), {
+  ssr: false,
+});
 
 interface ProjectGridProps {
   selectedCategory: string | null;
   onSelectCategory: (id: string | null) => void;
 }
+
+const CATEGORY_COUNTS: Record<string, number> = (() => {
+  const counts: Record<string, number> = { all: DESIGN_PROJECTS.length };
+  for (const proj of DESIGN_PROJECTS) {
+    counts[proj.categorySlug] = (counts[proj.categorySlug] ?? 0) + 1;
+  }
+  return counts;
+})();
 
 export default function ProjectGrid({
   selectedCategory,
@@ -18,23 +30,37 @@ export default function ProjectGrid({
   const [activeFilter, setActiveFilter] = useState<string>("all");
 
   // Determine current active filter, taking parent selectedCategory into account
-  const currentFilter = selectedCategory && selectedCategory !== "ui-design"
-    ? (DESIGN_CATEGORIES.some((c) => c.slug === selectedCategory) ? selectedCategory : activeFilter)
-    : activeFilter;
+  const currentFilter =
+    selectedCategory && selectedCategory !== "ui-design"
+      ? DESIGN_CATEGORIES.some((c) => c.slug === selectedCategory)
+        ? selectedCategory
+        : activeFilter
+      : activeFilter;
 
-  // Filter design projects based on selected filter
-  const filteredProjects = currentFilter === "all"
-    ? DESIGN_PROJECTS
-    : DESIGN_PROJECTS.filter((p) => p.categorySlug === currentFilter);
+  // Memoize filtered design projects based on selected filter
+  const filteredProjects = useMemo(
+    () =>
+      currentFilter === "all"
+        ? DESIGN_PROJECTS
+        : DESIGN_PROJECTS.filter((p) => p.categorySlug === currentFilter),
+    [currentFilter]
+  );
 
-  const handleFilterClick = (slug: string) => {
-    setActiveFilter(slug);
-    if (slug === "all") {
-      onSelectCategory(null);
-    } else {
-      onSelectCategory(slug);
-    }
-  };
+  const handleFilterClick = useCallback(
+    (slug: string) => {
+      setActiveFilter(slug);
+      onSelectCategory(slug === "all" ? null : slug);
+    },
+    [onSelectCategory]
+  );
+
+  const handleOpenInspect = useCallback((project: DesignProject) => {
+    setActiveInspectModal(project);
+  }, []);
+
+  const handleCloseModal = useCallback(() => {
+    setActiveInspectModal(null);
+  }, []);
 
   return (
     <section id="projects" className="w-full bg-[#f4f4f0] py-14 px-4 sm:px-6 lg:px-8 rounded-none">
@@ -59,9 +85,7 @@ export default function ProjectGrid({
               FILTER:
             </span>
             {DESIGN_CATEGORIES.map((cat) => {
-              const count = cat.slug === "all"
-                ? DESIGN_PROJECTS.length
-                : DESIGN_PROJECTS.filter((p) => p.categorySlug === cat.slug).length;
+              const count = CATEGORY_COUNTS[cat.slug] ?? 0;
               const isSelected = currentFilter === cat.slug;
 
               return (
@@ -89,7 +113,7 @@ export default function ProjectGrid({
               key={project.id}
               project={project}
               priority={idx < 3}
-              onOpenInspect={(proj) => setActiveInspectModal(proj)}
+              onOpenInspect={handleOpenInspect}
             />
           ))}
         </div>
@@ -144,7 +168,7 @@ export default function ProjectGrid({
               </div>
               <ul className="font-arcade-mono text-xs text-zinc-800 space-y-1.5">
                 <li>ASSET FOLDER: public/designs</li>
-                <li>OPTIMIZATION: Next.js next/image</li>
+                <li>OPTIMIZATION: Pre-compressed WebP Assets</li>
                 <li>AUTHENTICITY: 100% Real Design Exports</li>
                 <li>ZERO PLACEHOLDERS: Grey Boxes Eliminated</li>
                 <li>BORDERS: Solid 3px Black Enforced</li>
@@ -154,11 +178,13 @@ export default function ProjectGrid({
         </div>
       </div>
 
-      {/* Technical Inspection Modal */}
-      <TechnicalSpecsModal
-        project={activeInspectModal}
-        onClose={() => setActiveInspectModal(null)}
-      />
+      {/* Technical Inspection Modal (lazy-loaded on demand) */}
+      {activeInspectModal && (
+        <TechnicalSpecsModal
+          project={activeInspectModal}
+          onClose={handleCloseModal}
+        />
+      )}
     </section>
   );
 }

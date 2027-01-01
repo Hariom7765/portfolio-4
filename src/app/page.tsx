@@ -1,34 +1,19 @@
-"use client";
-
-import { useState } from "react";
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import ProjectGrid from "@/components/ProjectGrid";
+import PortfolioShowcase from "@/components/PortfolioShowcase";
 import Footer from "@/components/Footer";
 
 export default function Home() {
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-
   return (
     <div className="min-h-screen flex flex-col bg-[#f4f4f0] text-[#111111] rounded-none">
-      {/* Top Arcade Navbar */}
+      {/* Top Arcade Navbar (Server Component) */}
       <Navbar />
 
-      {/* Hero Section with Massive Headline & 5 Dotted Category Cards */}
+      {/* Main Content with Client Filter State Scoped to Showcase */}
       <main className="flex-1">
-        <Hero
-          selectedCategory={selectedCategory}
-          onSelectCategory={(id) => setSelectedCategory(id)}
-        />
-
-        {/* Project Grid with Specific 5 Projects */}
-        <ProjectGrid
-          selectedCategory={selectedCategory}
-          onSelectCategory={(id) => setSelectedCategory(id)}
-        />
+        <PortfolioShowcase />
       </main>
 
-      {/* Footer with Hazard Block Top Border and Stacked Links */}
+      {/* Footer with Hazard Block Top Border and Stacked Links (Server Component) */}
       <Footer />
     </div>
   );

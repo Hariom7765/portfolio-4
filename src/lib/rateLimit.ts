@@ -1,8 +1,13 @@
 /**
- * Sliding Window Token-Bucket Rate Limiter
- * 
- * Provides in-memory IP-based rate limiting for sensitive endpoints and middleware.
- * Prevents bot flooding, credential stuffing, and DoS attacks.
+ * Sliding Window Rate Limiter (Workers-Safe)
+ *
+ * Provides best-effort in-memory IP-based rate limiting for API endpoints.
+ * Designed for Cloudflare Workers & serverless isolates:
+ * - Zero global timers (no top-level setInterval/setTimeout).
+ * - Lazy expiration cleanup during requests with bounded store size.
+ *
+ * Note: For distributed cross-isolate rate limiting in production on Cloudflare,
+ * pair with Cloudflare Rate Limiting Rules or a Durable Object / KV counter.
  */
 
 interface RateLimitRecord {
@@ -10,18 +15,26 @@ interface RateLimitRecord {
   resetAt: number;
 }
 
+const MAX_STORE_ENTRIES = 2000;
 const rateLimitStore = new Map<string, RateLimitRecord>();
 
-// Clean up expired records every 5 minutes to prevent memory leaks
-if (typeof setInterval !== "undefined") {
-  setInterval(() => {
-    const now = Date.now();
-    for (const [key, record] of rateLimitStore.entries()) {
-      if (record.resetAt <= now) {
-        rateLimitStore.delete(key);
-      }
+function pruneExpired(now: number): void {
+  for (const [key, record] of rateLimitStore.entries()) {
+    if (record.resetAt <= now) {
+      rateLimitStore.delete(key);
     }
-  }, 5 * 60 * 1000);
+  }
+
+  // Hard cap to prevent unbounded memory growth under IP-rotation floods
+  if (rateLimitStore.size > MAX_STORE_ENTRIES) {
+    const excess = rateLimitStore.size - MAX_STORE_ENTRIES;
+    let removed = 0;
+    for (const key of rateLimitStore.keys()) {
+      rateLimitStore.delete(key);
+      removed += 1;
+      if (removed >= excess) break;
+    }
+  }
 }
 
 export interface RateLimitOptions {
@@ -44,10 +57,14 @@ export function checkRateLimit(
   const windowMs = options.windowMs ?? 60 * 1000; // Default 1 minute
   const now = Date.now();
 
+  if (rateLimitStore.size >= MAX_STORE_ENTRIES) {
+    pruneExpired(now);
+  }
+
   const record = rateLimitStore.get(identifier);
 
   if (!record || record.resetAt <= now) {
-    // New window
+    // Refresh window
     rateLimitStore.set(identifier, {
       count: 1,
       resetAt: now + windowMs,
@@ -56,12 +73,11 @@ export function checkRateLimit(
     return {
       success: true,
       limit,
-      remaining: limit - 1,
+      remaining: Math.max(0, limit - 1),
       reset: now + windowMs,
     };
   }
 
-  // Existing window
   if (record.count >= limit) {
     return {
       success: false,
@@ -75,7 +91,7 @@ export function checkRateLimit(
   return {
     success: true,
     limit,
-    remaining: limit - record.count,
+    remaining: Math.max(0, limit - record.count),
     reset: record.resetAt,
   };
 }
